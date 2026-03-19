@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - Abiola Phoenix Educational Consult</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 2rem;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-decoration: none;
+            color: white;
+        }
+
+        .logo-with-text {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: white;
+        }
+
+        .logo-img {
+            font-size: 1.8rem;
+        }
+
+        .logo-text {
+            font-size: 1.2rem;
+            letter-spacing: 0.5px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+        }
+
+        nav li {
+            position: relative;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+        }
+
+        nav a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* Hamburger Menu */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.8rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .menu-toggle:hover {
+            transform: scale(1.1);
+        }
+
+        .menu-toggle.active span {
+            background-color: white;
+        }
+
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            width: 250px;
+            flex-direction: column;
+            list-style: none;
+            padding: 1rem 0;
+            margin-top: 0.5rem;
+            border-radius: 8px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            z-index: 999;
+        }
+
+        .dropdown-menu.active {
+            display: flex;
+        }
+
+        .dropdown-menu li {
+            margin: 0;
+        }
+
+        .dropdown-menu a {
+            display: block;
+            padding: 1rem 1.5rem;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            border-left: 3px solid transparent;
+        }
+
+        .dropdown-menu a:hover {
+            background-color: rgba(255, 255, 255, 0.15);
+            border-left-color: white;
+            transform: translateX(5px);
+        }
+
+        .dropdown-menu a.active {
+            background-color: rgba(255, 255, 255, 0.25);
+            border-left-color: white;
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 120px 2rem 60px;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section {
+            padding: 60px 0;
+        }
+
+        .about-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .about-content p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            line-height: 1.9;
+            color: #555;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .testimonial-card {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            border-left: 4px solid #667eea;
+            transition: transform 0.3s;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stars {
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .testimonial-card p {
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+            font-style: italic;
+            font-size: 1rem;
+        }
+
+        .testimonial-card p strong {
+            font-style: normal;
+            color: #667eea;
+            display: block;
+            margin-top: 1rem;
+        }
+
+        footer {
+            background: #1a1a1a;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+
+        footer p {
+            color: #999;
+        }
+
+        @media (max-width: 1024px) {
+            nav ul {
+                gap: 1rem;
+            }
+
+            nav a {
+                padding: 0.4rem 0.8rem;
+                font-size: 0.9rem;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            nav ul {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 0.8rem 1rem;
+            }
+
+            nav {
+                gap: 0.5rem;
+            }
+
+            .logo-with-text {
+                min-width: 150px;
+            }
+
+            .logo-text {
+                font-size: 1rem;
+            }
+
+            .logo-img {
+                font-size: 1.4rem;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            nav ul {
+                display: none;
+            }
+
+            nav a {
+                padding: 0.4rem 0.6rem;
+                font-size: 0.85rem;
+            }
+
+            .page-header {
+                padding: 100px 1rem 50px;
+                margin-top: 60px;
+            }
+
+            .page-header h1 {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header {
+                padding: 0.8rem 0.5rem;
+            }
+
+            nav {
+                flex-direction: row;
+                gap: 0.5rem;
+            }
+
+            .logo-with-text {
+                min-width: 150px;
+            }
+
+            .logo-text {
+                font-size: 0.9rem;
+            }
+
+            .menu-toggle {
+                display: block;
+                font-size: 1.5rem;
+                padding: 0.4rem;
+            }
+
+            nav ul {
+                display: none;
+            }
+
+            .dropdown-menu {
+                width: calc(100vw - 1rem);
+                left: 0.5rem;
+            }
+        }
+
+        .logo-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin-right: 1rem;
+        }
+
+        .logo-with-text {
+            display: flex;
+            align-items: center;
+        }
+
+        .highlights {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 10px;
+            margin: 3rem 0;
+        }
+
+        .highlights ul {
+            list-style: none;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .highlights li {
+            padding: 0.8rem 0;
+            padding-left: 2rem;
+            position: relative;
+            color: #555;
+            font-size: 1.05rem;
+        }
+
+        .highlights li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Navigation -->
+    <header>
+        <nav>
+            <button class="menu-toggle" id="menuToggle">☰</button>
+            <a href="index.html" class="logo-with-text" style="text-decoration: none; color: white;">
+                <div class="logo-img">📚</div>
+                <div style="font-size: 1.3rem; font-weight: bold;">Abiola Phoenix</div>
+            </a>
+            <ul class="dropdown-menu" id="dropdownMenu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="tools.html">Tools</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="form.html">Inquiry Form</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <h1>About Me</h1>
+        <p>My journey and commitment to your success</p>
+    </div>
+
+    <!-- About Section -->
+    <section class="section">
+        <div class="container">
+            <div class="about-content">
+                <p>
+                    Hi there! I'm the founder of <strong>Abiola Phoenix Educational Consult</strong>, and I created this service because I've been exactly where you are now. I understand the frustration of navigating the education system, the pressure of applications, and the uncertainty about research.
+                </p>
+
+                <p>
+                    Over the years, I've helped hundreds of students get into their dream schools, secure life-changing scholarships, and complete meaningful research projects. I've learned that behind every successful student is someone who believed in them and guided them through the tough parts.
+                </p>
+
+                <p>
+                    I don't just give advice - I work WITH you. Your goals become my goals. Whether you need a listening ear, a strategic mind to help you navigate applications, or someone to challenge your thinking on your research, I'm here for that.
+                </p>
+
+                <p>
+                    <strong>My promise to you:</strong> Honest feedback, practical solutions, and genuine support. No sugar-coating, no one-size-fits-all templates. Just real help from someone who cares about your success.
+                </p>
+
+                <div class="highlights">
+                    <h3 style="color: #667eea; margin-bottom: 1.5rem;">What I Bring to the Table</h3>
+                    <ul>
+                        <li>Years of experience working with students at all academic levels</li>
+                        <li>Deep knowledge of admission processes and scholarship opportunities</li>
+                        <li>Expert guidance in research methodology and academic writing</li>
+                        <li>Personalized approach - no two students are the same</li>
+                        <li>Proven track record of success stories</li>
+                        <li>Available, responsive, and genuinely invested in your growth</li>
+                    </ul>
+                </div>
+
+                <h3 style="color: #667eea; margin-top: 3rem; margin-bottom: 1.5rem;">What My Clients Say</h3>
+            </div>
+
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p>"I didn't think I had a chance at getting into my dream university. Abiola helped me reframe my application story and I got accepted! Plus, she helped me find scholarship funding I didn't even know existed."</p>
+                    <p><strong>- Chioma, University Student</strong></p>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p>"My thesis was going nowhere. Abiola sat with me, asked the right questions, and within two weeks I had a clear research direction. My advisor was impressed with how focused I became."</p>
+                    <p><strong>- Tunde, Master's Graduate</strong></p>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p>"I was terrified about defending my research. After mock defences with Abiola, I felt so prepared. The actual defence felt easy in comparison. Highly recommended!"</p>
+                    <p><strong>- Zainab, PhD Candidate</strong></p>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p>"Abiola's guidance on data collection saved me months of wasted effort. She showed me how to design my questionnaire properly and helped me interpret my results correctly."</p>
+                    <p><strong>- Amara, Research Project</strong></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="section" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+        <div class="container" style="text-align: center;">
+            <h2 style="color: white; margin-bottom: 2rem;">Let's Work Together</h2>
+            <p style="font-size: 1.1rem; margin-bottom: 2rem; max-width: 600px; margin-left: auto; margin-right: auto;">Ready to take the next step in your academic journey? I'm ready to support you.</p>
+            <a href="form.html" style="display: inline-block; background: white; color: #667eea; padding: 12px 30px; border-radius: 50px; text-decoration: none; font-weight: bold; margin-right: 1rem;">Fill Inquiry Form</a>
+            <a href="contact.html" style="display: inline-block; background: rgba(255,255,255,0.2); color: white; padding: 12px 30px; border-radius: 50px; text-decoration: none; font-weight: bold;">Get In Touch</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Abiola Phoenix Educational Consult. Built with passion for student success.</p>
+            <p style="margin-top: 1rem; font-size: 0.9rem;">Helping students achieve their dreams, one success story at a time. 🚀</p>
+        </div>
+    </footer>
+
+    <script>
+        // Menu Toggle Functionality
+        const menuToggle = document.getElementById('menuToggle');
+        const dropdownMenu = document.getElementById('dropdownMenu');
+
+        if (menuToggle) {
+            menuToggle.addEventListener('click', function(e) {
+                e.stopPropagation();
+                dropdownMenu.classList.toggle('active');
+                menuToggle.classList.toggle('active');
+            });
+
+            // Close menu when a link is clicked
+            const menuLinks = dropdownMenu.querySelectorAll('a');
+            menuLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    dropdownMenu.classList.remove('active');
+                    menuToggle.classList.remove('active');
+                });
+            });
+
+            // Close menu when clicking outside
+            document.addEventListener('click', function(e) {
+                if (!e.target.closest('nav')) {
+                    dropdownMenu.classList.remove('active');
+                    menuToggle.classList.remove('active');
+                }
+            });
+        }
+
+        // Set active link based on current page
+        const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+        const menuItems = document.querySelectorAll('.dropdown-menu a');
+        menuItems.forEach(item => {
+            if (item.getAttribute('href') === currentPage || 
+                (currentPage === '' && item.getAttribute('href') === 'index.html')) {
+                item.classList.add('active');
+            }
+        });
+    </script>
+</body>
+</html>

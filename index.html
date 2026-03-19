@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abiola Phoenix Educational Consult - Home</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 2rem;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .logo-with-text {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: white;
+        }
+
+        .logo-img {
+            font-size: 1.8rem;
+        }
+
+        .logo-text {
+            font-size: 1.2rem;
+            letter-spacing: 0.5px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+        }
+
+        nav li {
+            position: relative;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+        }
+
+        nav a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        nav a.active {
+            background-color: rgba(255, 255, 255, 0.3);
+            border-bottom: 2px solid white;
+        }
+
+        /* Hamburger Menu */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.8rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .menu-toggle:hover {
+            transform: scale(1.1);
+        }
+
+        .menu-toggle.active span {
+            background-color: white;
+        }
+
+        .dropdown-menu {
+            display: flex;
+            position: relative;
+            top: auto;
+            left: auto;
+            background: transparent;
+            width: auto;
+            flex-direction: row;
+            list-style: none;
+            padding: 0;
+            margin-top: 0;
+            border-radius: 0;
+            box-shadow: none;
+            z-index: 999;
+        }
+
+        .dropdown-menu.active {
+            display: flex;
+        }
+
+        .dropdown-menu li {
+            margin: 0;
+        }
+
+        .dropdown-menu a {
+            display: block;
+            padding: 1rem 1.5rem;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            border-left: 3px solid transparent;
+        }
+
+        .dropdown-menu a:hover {
+            background-color: rgba(255, 255, 255, 0.15);
+            border-left-color: white;
+            transform: translateX(5px);
+        }
+
+        .dropdown-menu a.active {
+            background-color: rgba(255, 255, 255, 0.25);
+            border-left-color: white;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 150px 2rem 100px;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: white;
+            color: #667eea;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section {
+            padding: 80px 0;
+        }
+
+        .section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            color: #667eea;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .service-card {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-top: 4px solid #667eea;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .service-card h3 {
+            color: #667eea;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .service-card p {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        .about-section {
+            background: #f8f9fa;
+        }
+
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .about-content p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        .testimonials-section {
+            background: white;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .testimonial-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            border-left: 4px solid #667eea;
+            transition: transform 0.3s;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stars {
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .testimonial-card p {
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+
+        .testimonial-card p strong {
+            font-style: normal;
+            color: #667eea;
+            display: block;
+            margin-top: 1rem;
+        }
+
+        .contact-content p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+            color: #555;
+        }
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .contact-card {
+            background: rgba(255,255,255,0.1);
+            padding: 2rem;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+
+        .contact-card h3 {
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .contact-card a {
+            color: white;
+            text-decoration: none;
+            display: block;
+            margin-top: 0.5rem;
+            transition: opacity 0.3s;
+        }
+
+        .contact-card a:hover {
+            opacity: 0.8;
+        }
+
+        .contact-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        footer {
+            background: #1a1a1a;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+
+        footer p {
+            color: #999;
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                gap: 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .section h2 {
+                font-size: 2rem;
+            }
+
+            .hero {
+                padding: 120px 2rem 80px;
+            }
+        }
+
+        .section-title {
+            position: relative;
+            display: inline-block;
+            margin: 0 auto;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 2px;
+        }
+
+        .logo-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin-right: 1rem;
+        }
+
+        .logo-with-text {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-text {
+            font-size: 1.3rem;
+            font-weight: bold;
+        }
+
+        .tools-section {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            position: relative;
+            overflow: hidden;
+            padding: 80px 0;
+        }
+
+        .tools-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 20% 50%, rgba(102, 126, 234, 0.08) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(118, 75, 162, 0.08) 0%, transparent 50%);
+            animation: moveGradient 15s ease infinite;
+            z-index: 0;
+        }
+
+        @keyframes moveGradient {
+            0%, 100% {
+                transform: translate(0, 0);
+            }
+            50% {
+                transform: translate(30px, -30px);
+            }
+        }
+
+        .tools-container {
+            position: relative;
+            z-index: 1;
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .tool-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            backdrop-filter: blur(10px);
+        }
+
+        .tool-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.2);
+            border-color: #667eea;
+            background: linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(248,249,250,0.95) 100%);
+        }
+
+        .tool-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .tool-card h4 {
+            color: #667eea;
+            font-size: 1.1rem;
+            margin: 0;
+            font-weight: 600;
+        }
+
+        .tool-card p {
+            color: #999;
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+        }
+
+        /* Stats Section Styles */
+        .stats-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 80px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stats-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.05;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .stat-card {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            padding: 2.5rem;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: all 0.3s ease;
+            color: white;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255,255,255,0.25);
+            border-color: rgba(255,255,255,0.3);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, #fff 0%, rgba(255,255,255,0.8) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 1rem;
+        }
+
+        .stat-icon {
+            font-size: 2rem;
+        }
+
+        /* How It Works Section */
+        .how-it-works {
+            background: #f8f9fa;
+        }
+
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            align-items: center;
+            margin-top: 2rem;
+        }
+
+        .process-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .process-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.2);
+        }
+
+        .process-number {
+            display: inline-flex;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .process-icon {
+            font-size: 2.5rem;
+            margin: 1rem 0;
+        }
+
+        .process-card h3 {
+            color: #667eea;
+            font-size: 1.2rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .process-card p {
+            color: #666;
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        .process-arrow {
+            font-size: 2rem;
+            color: #667eea;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0.5;
+        }
+
+        /* Why Choose Me Section */
+        .why-choose {
+            background: white;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .benefit-card {
+            padding: 2rem;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
+            border-radius: 12px;
+            border-left: 4px solid #667eea;
+            transition: all 0.3s ease;
+        }
+
+        .benefit-card:hover {
+            transform: translateX(10px);
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.15);
+        }
+
+        .benefit-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .benefit-card h3 {
+            color: #667eea;
+            font-size: 1.2rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .benefit-card p {
+            color: #666;
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        @media (max-width: 1024px) {
+            .process-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            nav ul {
+                gap: 1rem;
+            }
+
+            nav a {
+                padding: 0.4rem 0.8rem;
+                font-size: 0.9rem;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            nav ul {
+                display: none;
+            }
+
+            .dropdown-menu {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                width: 250px;
+                flex-direction: column;
+                padding: 1rem 0;
+                margin-top: 0.5rem;
+                border-radius: 8px;
+                box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            }
+
+            .dropdown-menu.active {
+                display: flex;
+            }
+
+            .dropdown-menu li {
+                margin: 0;
+            }
+
+            .dropdown-menu a {
+                display: block;
+                padding: 1rem 1.5rem;
+                color: white;
+                text-decoration: none;
+                transition: all 0.3s ease;
+                font-size: 1rem;
+                border-left: 3px solid transparent;
+            }
+
+            .dropdown-menu a:hover {
+                background-color: rgba(255, 255, 255, 0.15);
+                border-left-color: white;
+                transform: translateX(5px);
+            }
+
+            .dropdown-menu a.active {
+                background-color: rgba(255, 255, 255, 0.25);
+                border-left-color: white;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .process-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .process-arrow {
+                transform: rotate(90deg);
+            }
+
+            header {
+                padding: 0.8rem 1rem;
+            }
+
+            nav {
+                gap: 0.5rem;
+            }
+
+            .logo-with-text {
+                gap: 0.5rem;
+                flex: 1;
+            }
+
+            .logo-text {
+                font-size: 1rem;
+            }
+
+            .logo-img {
+                font-size: 1.4rem;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            nav ul {
+                display: none;
+            }
+
+            nav a {
+                padding: 0.4rem 0.6rem;
+                font-size: 0.85rem;
+            }
+
+            .hero {
+                padding: 120px 1rem 60px;
+                margin-top: 60px;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header {
+                padding: 0.8rem 0.5rem;
+            }
+
+            nav {
+                flex-direction: row;
+                gap: 0.5rem;
+            }
+
+            .logo-with-text {
+                min-width: 150px;
+            }
+
+            .logo-text {
+                font-size: 0.9rem;
+            }
+
+            .menu-toggle {
+                display: block;
+                font-size: 1.5rem;
+                padding: 0.4rem;
+            }
+
+            nav ul {
+                display: none;
+            }
+
+            .dropdown-menu {
+                width: calc(100vw - 1rem);
+                left: 0.5rem;
+                display: none;
+            }
+
+            .dropdown-menu.active {
+                display: flex;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Navigation -->
+    <header>
+        <nav>
+            <button class="menu-toggle" id="menuToggle">☰</button>
+            <div class="logo-with-text">
+                <div class="logo-img">📚</div>
+                <div class="logo-text">Abiola Phoenix</div>
+            </div>
+            <ul class="dropdown-menu" id="dropdownMenu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="tools.html">Tools</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="form.html">Inquiry Form</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Welcome to Abiola Phoenix Educational Consult</h1>
+            <p>Your Personal Guide to Academic Success and Research Excellence</p>
+            <p style="font-size: 1rem; opacity: 0.9;">I'm here to help you navigate the challenging journey of education, whether it's getting into your dream school, securing scholarships, or completing groundbreaking research. Let's make your academic goals a reality.</p>
+            <a href="contact.html" class="cta-button">Let's Talk</a>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="section" id="services">
+        <div class="container">
+            <h2 class="section-title">Our Services</h2>
+            <br><br>
+            <div class="services-grid">
+                <div class="service-card">
+                    <h3>📚 School Admission Assistance</h3>
+                    <p>Expert guidance in securing admission into your desired educational institutions at all levels. We navigate the application process for you.</p>
+                </div>
+                <div class="service-card">
+                    <h3>🎓 Scholarship Support</h3>
+                    <p>Comprehensive assistance in finding and securing scholarships. We help you identify opportunities and prepare strong applications to maximize your chances.</p>
+                </div>
+                <div class="service-card">
+                    <h3>📝 Thesis Topic Development</h3>
+                    <p>Professional guidance in selecting and developing compelling thesis topics that align with your research interests and academic goals.</p>
+                </div>
+                <div class="service-card">
+                    <h3>🔬 Research Assistance</h3>
+                    <p>Complete research support including methodology design, data collection, analysis, and interpretation to ensure academic rigor and quality.</p>
+                </div>
+                <div class="service-card">
+                    <h3>📊 Data Collection & Analysis</h3>
+                    <p>Expert assistance in gathering field data through questionnaires and interview guides, with professional analysis and interpretation of results.</p>
+                </div>
+                <div class="service-card">
+                    <h3>🎤 Research Defence Preparation</h3>
+                    <p>Comprehensive training and preparation for your research defence, including mock sessions, presentation skills, and Q&A preparation.</p>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 3rem;">
+                <a href="services.html" class="cta-button">View All Services in Detail</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="section testimonials-section">
+        <div class="container">
+            <h2 class="section-title">What My Clients Say</h2>
+            <br><br>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p>"I didn't think I had a chance at getting into my dream university. Abiola helped me reframe my application story and I got accepted! Plus, she helped me find scholarship funding I didn't even know existed."</p>
+                    <p><strong>- Chioma, University Student</strong></p>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p>"My thesis was going nowhere. Abiola sat with me, asked the right questions, and within two weeks I had a clear research direction. My advisor was impressed with how focused I became."</p>
+                    <p><strong>- Tunde, Master's Graduate</strong></p>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 2rem;">
+                <a href="about.html" style="display: inline-block; background: #667eea; color: white; padding: 10px 25px; border-radius: 5px; text-decoration: none; font-size: 0.95rem;">Read More Success Stories</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section about-section" id="about">
+        <div class="container">
+            <h2 class="section-title">About Me & My Mission</h2>
+            <br><br>
+            <div class="about-content">
+                <p>
+                    Hi there! I'm the founder of <strong>Abiola Phoenix Educational Consult</strong>, and I created this service because I've been exactly where you are now. I understand the frustration of navigating the education system, the pressure of applications, and the uncertainty about research.
+                </p>
+                <p>
+                    Over the years, I've helped hundreds of students get into their dream schools, secure life-changing scholarships, and complete meaningful research projects. I've learned that behind every successful student is someone who believed in them and guided them through the tough parts.
+                </p>
+                <p style="text-align: center; margin-top: 2rem;">
+                    <a href="about.html" style="display: inline-block; background: #667eea; color: white; padding: 10px 25px; border-radius: 5px; text-decoration: none; font-weight: bold;">Learn More About My Journey</a>
+                </p>
+            </div>
+        </div>
+    </section>
+    <!-- What Abiola Phoenix Does Section -->
+    <section class="section" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 3rem 2rem;">
+        <div class="container">
+            <h2 class="section-title" style="color: white; text-align: center;">What We Do</h2>
+            <br>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; color: white; max-width: 900px; margin: 0 auto;">
+                <div style="padding: 1.5rem; background: rgba(255,255,255,0.1); border-radius: 10px; backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.2);">
+                    <h3 style="font-size: 1.2rem; margin-bottom: 1rem;">🎯 For Students</h3>
+                    <p>I help students navigate every step of their academic journey—from gaining admission to dream schools, securing scholarships, to confidently defending groundbreaking research.</p>
+                </div>
+                <div style="padding: 1.5rem; background: rgba(255,255,255,0.1); border-radius: 10px; backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.2);">
+                    <h3 style="font-size: 1.2rem; margin-bottom: 1rem;">🔍 Our Approach</h3>
+                    <p>I don't offer one-size-fits-all solutions. Each student gets customized guidance using professional tools and proven strategies to turn academic challenges into success stories.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Me Section -->
+    <section class="section why-choose">
+        <div class="container">
+            <h2 class="section-title" style="text-align: center; display: block; margin-bottom: 3rem;">Why Clients Choose Me</h2>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">💡</div>
+                    <h3>Expert Knowledge</h3>
+                    <p>10+ years of hands-on experience in education, research, and scholarship processes.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">🤝</div>
+                    <h3>Personal Touch</h3>
+                    <p>You're not a ticket number. I provide individualized attention and genuine support.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">⚡</div>
+                    <h3>Quick Response</h3>
+                    <p>Fast turnaround times. I respond to messages within 24 hours, usually much sooner.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">🎯</div>
+                    <h3>Results-Focused</h3>
+                    <p>Every action is driven by achieving your specific goals. Your success is my metric.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">💼</div>
+                    <h3>Professional Tools</h3>
+                    <p>Access to cutting-edge research tools and technologies for superior quality work.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">🔒</div>
+                    <h3>Confidential & Secure</h3>
+                    <p>Your information is treated with utmost confidentiality and professional ethics.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section (Compressed) -->
+    <section class="section how-it-works">
+        <div class="container">
+            <h2 class="section-title">How I Work With You</h2>
+            <div class="process-grid" style="margin-top: 1rem;">
+                <div class="process-card">
+                    <div class="process-number">01</div>
+                    <div class="process-icon">📞</div>
+                    <h3>Free Consultation</h3>
+                    <p>Share your goals and challenges. I listen carefully to understand exactly what you need.</p>
+                </div>
+                <div class="process-arrow">→</div>
+                <div class="process-card">
+                    <div class="process-number">02</div>
+                    <div class="process-icon">📋</div>
+                    <h3>Customized Plan</h3>
+                    <p>I create a personalized roadmap tailored to your unique situation and timeline.</p>
+                </div>
+                <div class="process-arrow">→</div>
+                <div class="process-card">
+                    <div class="process-number">03</div>
+                    <div class="process-icon">🚀</div>
+                    <h3>Active Support</h3>
+                    <p>Work together step-by-step. I provide guidance, feedback, and encouragement throughout.</p>
+                </div>
+                <div class="process-arrow">→</div>
+                <div class="process-card">
+                    <div class="process-number">04</div>
+                    <div class="process-icon">🏆</div>
+                    <h3>Success & Beyond</h3>
+                    <p>Celebrate your achievement! Your success is my greatest reward.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Success Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 3rem;">
+                <h2 class="section-title" style="color: white;">My Impact</h2>
+                <p style="font-size: 1.1rem; color: rgba(255,255,255,0.9); margin-top: 2rem;">Proven results and real success stories</p>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">300+</div>
+                    <div class="stat-label">Students Helped</div>
+                    <div class="stat-icon">🎓</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">95%</div>
+                    <div class="stat-label">Success Rate</div>
+                    <div class="stat-icon">✓</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">₦25M+</div>
+                    <div class="stat-label">Scholarships Secured</div>
+                    <div class="stat-icon">💰</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">5</div>
+                    <div class="stat-label">Years Experience</div>
+                    <div class="stat-icon">⭐</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section contact-section" id="contact">
+        <div class="container">
+            <h2 class="section-title">Ready to Get Started?</h2>
+            <br><br>
+            <div style="text-align: center;">
+                <p style="font-size: 1.1rem; color: white; margin-bottom: 2rem; max-width: 700px; margin-left: auto; margin-right: auto;">
+                    Ready to move forward with your academic goals? Let's connect and discuss how I can support you on your journey to success.
+                </p>
+                <a href="contact.html" class="cta-button">Contact Me Now</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Abiola Phoenix Educational Consult. Built with passion for student success.</p>
+            <p style="margin-top: 1rem; font-size: 0.9rem;">Helping students achieve their dreams, one success story at a time. 🚀</p>
+        </div>
+    </footer>
+
+    <script>
+        // Menu Toggle Functionality
+        const menuToggle = document.getElementById('menuToggle');
+        const dropdownMenu = document.getElementById('dropdownMenu');
+
+        if (menuToggle) {
+            menuToggle.addEventListener('click', function(e) {
+                e.stopPropagation();
+                dropdownMenu.classList.toggle('active');
+                menuToggle.classList.toggle('active');
+            });
+
+            // Close menu when a link is clicked
+            const menuLinks = dropdownMenu.querySelectorAll('a');
+            menuLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    dropdownMenu.classList.remove('active');
+                    menuToggle.classList.remove('active');
+                });
+            });
+
+            // Close menu when clicking outside
+            document.addEventListener('click', function(e) {
+                if (!e.target.closest('nav')) {
+                    dropdownMenu.classList.remove('active');
+                    menuToggle.classList.remove('active');
+                }
+            });
+        }
+
+        // Set active link based on current page
+        const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+        const menuItems = document.querySelectorAll('.dropdown-menu a');
+        menuItems.forEach(item => {
+            if (item.getAttribute('href') === currentPage || 
+                (currentPage === '' && item.getAttribute('href') === 'index.html')) {
+                item.classList.add('active');
+            }
+        });
+    </script>
+</body>
+</html>

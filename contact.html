@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - Abiola Phoenix Educational Consult</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 2rem;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-decoration: none;
+            color: white;
+        }
+
+        .logo-with-text {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: white;
+        }
+
+        .logo-img {
+            font-size: 1.8rem;
+        }
+
+        .logo-text {
+            font-size: 1.2rem;
+            letter-spacing: 0.5px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+        }
+
+        nav li {
+            position: relative;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+        }
+
+        nav a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* Hamburger Menu */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.8rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .menu-toggle:hover {
+            transform: scale(1.1);
+        }
+
+        .menu-toggle.active span {
+            background-color: white;
+        }
+
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            width: 250px;
+            flex-direction: column;
+            list-style: none;
+            padding: 1rem 0;
+            margin-top: 0.5rem;
+            border-radius: 8px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            z-index: 999;
+        }
+
+        .dropdown-menu.active {
+            display: flex;
+        }
+
+        .dropdown-menu li {
+            margin: 0;
+        }
+
+        .dropdown-menu a {
+            display: block;
+            padding: 1rem 1.5rem;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            border-left: 3px solid transparent;
+        }
+
+        .dropdown-menu a:hover {
+            background-color: rgba(255, 255, 255, 0.15);
+            border-left-color: white;
+            transform: translateX(5px);
+        }
+
+        .dropdown-menu a.active {
+            background-color: rgba(255, 255, 255, 0.25);
+            border-left-color: white;
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 120px 2rem 60px;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section {
+            padding: 60px 0;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .contact-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            text-align: center;
+            border-top: 4px solid #667eea;
+            transition: transform 0.3s;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 35px rgba(0,0,0,0.15);
+        }
+
+        .contact-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-card h3 {
+            color: #667eea;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-card p {
+            color: #999;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .contact-info {
+            display: block;
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 8px;
+            text-decoration: none;
+            margin-bottom: 0.8rem;
+            transition: background 0.3s;
+        }
+
+        .contact-info:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .contact-info-text {
+            color: #333;
+            font-weight: 600;
+            font-size: 1.05rem;
+        }
+
+        .contact-info:hover .contact-info-text {
+            color: white;
+        }
+
+        footer {
+            background: #1a1a1a;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+
+        footer p {
+            color: #999;
+        }
+
+        @media (max-width: 1024px) {
+            nav ul {
+                gap: 1rem;
+            }
+
+            nav a {
+                padding: 0.4rem 0.8rem;
+                font-size: 0.9rem;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            nav ul {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 0.8rem 1rem;
+            }
+
+            nav {
+                gap: 0.5rem;
+            }
+
+            .logo-with-text {
+                min-width: 150px;
+            }
+
+            .logo-text {
+                font-size: 1rem;
+            }
+
+            .logo-img {
+                font-size: 1.4rem;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            nav ul {
+                display: none;
+            }
+
+            nav a {
+                padding: 0.4rem 0.6rem;
+                font-size: 0.85rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+            }
+
+            .page-header h1 {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header {
+                padding: 0.8rem 0.5rem;
+            }
+
+            nav {
+                flex-direction: row;
+                gap: 0.5rem;
+            }
+
+            .logo-with-text {
+                min-width: 150px;
+            }
+
+            .logo-text {
+                font-size: 0.9rem;
+            }
+
+            .menu-toggle {
+                display: block;
+                font-size: 1.5rem;
+                padding: 0.4rem;
+            }
+
+            nav ul {
+                display: none;
+            }
+
+            .dropdown-menu {
+                width: calc(100vw - 1rem);
+                left: 0.5rem;
+            }
+        }
+
+        .logo-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin-right: 1rem;
+        }
+
+        .logo-with-text {
+            display: flex;
+            align-items: center;
+        }
+
+        .intro-text {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 3rem;
+            font-size: 1.1rem;
+            color: #555;
+            line-height: 1.8;
+        }
+
+        .response-time {
+            background: #e8f0ff;
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            margin-top: 3rem;
+            border-left: 4px solid #667eea;
+        }
+
+        .response-time p {
+            color: #667eea;
+            font-weight: 600;
+            font-size: 1.05rem;
+        }
+
+        .social-note {
+            text-align: center;
+            margin-top: 3rem;
+            padding: 2rem;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+
+        .social-note h3 {
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+
+        .social-note p {
+            color: #555;
+            line-height: 1.8;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Navigation -->
+    <header>
+        <nav>
+            <button class="menu-toggle" id="menuToggle">☰</button>
+            <a href="index.html" class="logo-with-text" style="text-decoration: none; color: white;">
+                <div class="logo-img">📚</div>
+                <div style="font-size: 1.3rem; font-weight: bold;">Abiola Phoenix</div>
+            </a>
+            <ul class="dropdown-menu" id="dropdownMenu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="tools.html">Tools</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="form.html">Inquiry Form</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <h1>Let's Connect</h1>
+        <p>I'm here to help. Reach out through any method that works best for you.</p>
+    </div>
+
+    <!-- Contact Section -->
+    <section class="section">
+        <div class="container">
+            <p class="intro-text">
+                Ready to move forward with your academic goals? Send me a message or give me a call. I'm excited to hear about your plans and discuss how I can support you on your journey to success.
+            </p>
+
+            <div class="contact-grid">
+                <!-- Email Card -->
+                <div class="contact-card">
+                    <div class="contact-icon">✉️</div>
+                    <h3>Email Me</h3>
+                    <p>For detailed inquiries and consultations</p>
+                    <a href="mailto:abiolaphoenixeduconsult@gmail.com" class="contact-info">
+                        <span class="contact-info-text">abiolaphoenixeduconsult@gmail.com</span>
+                    </a>
+                    <p style="font-size: 0.85rem; color: #999; margin-top: 0.5rem;">Click to open your email client</p>
+                </div>
+
+                <!-- WhatsApp Card -->
+                <div class="contact-card">
+                    <div class="contact-icon">💬</div>
+                    <h3>WhatsApp Me</h3>
+                    <p>Quick messages, questions, and support</p>
+                    <a href="https://wa.me/2349090011175" target="_blank" class="contact-info">
+                        <span class="contact-info-text">+234 909 0011 175</span>
+                    </a>
+                    <p style="font-size: 0.85rem; color: #999; margin-top: 0.5rem;">Chat with me on WhatsApp</p>
+                </div>
+
+                <!-- Phone Card -->
+                <div class="contact-card">
+                    <div class="contact-icon">📞</div>
+                    <h3>Call Me</h3>
+                    <p>For direct conversation and live support</p>
+                    <a href="tel:+2348132012427" class="contact-info">
+                        <span class="contact-info-text">+234 813 2012 427</span>
+                    </a>
+                    <p style="font-size: 0.85rem; color: #999; margin-top: 0.5rem;">Click to call directly</p>
+                </div>
+            </div>
+
+            <!-- Response Time Notice -->
+            <div class="response-time">
+                <p>⏱️ I typically respond within 24 hours. Looking forward to hearing from you!</p>
+            </div>
+
+            <!-- Alternative Methods -->
+            <div class="social-note">
+                <h3>Preferred Contact Methods</h3>
+                <p>
+                    <strong>For quick questions:</strong> WhatsApp or Phone call<br>
+                    <strong>For detailed inquiries:</strong> Email me for a comprehensive response<br>
+                    <strong>For scheduling consultations:</strong> WhatsApp is fastest
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Abiola Phoenix Educational Consult. Built with passion for student success.</p>
+            <p style="margin-top: 1rem; font-size: 0.9rem;">Helping students achieve their dreams, one success story at a time. 🚀</p>
+        </div>
+    </footer>
+
+    <script>
+        // Menu Toggle Functionality
+        const menuToggle = document.getElementById('menuToggle');
+        const dropdownMenu = document.getElementById('dropdownMenu');
+
+        if (menuToggle) {
+            menuToggle.addEventListener('click', function(e) {
+                e.stopPropagation();
+                dropdownMenu.classList.toggle('active');
+                menuToggle.classList.toggle('active');
+            });
+
+            // Close menu when a link is clicked
+            const menuLinks = dropdownMenu.querySelectorAll('a');
+            menuLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    dropdownMenu.classList.remove('active');
+                    menuToggle.classList.remove('active');
+                });
+            });
+
+            // Close menu when clicking outside
+            document.addEventListener('click', function(e) {
+                if (!e.target.closest('nav')) {
+                    dropdownMenu.classList.remove('active');
+                    menuToggle.classList.remove('active');
+                }
+            });
+        }
+
+        // Set active link based on current page
+        const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+        const menuItems = document.querySelectorAll('.dropdown-menu a');
+        menuItems.forEach(item => {
+            if (item.getAttribute('href') === currentPage || 
+                (currentPage === '' && item.getAttribute('href') === 'index.html')) {
+                item.classList.add('active');
+            }
+        });
+    </script>
+</body>
+</html>

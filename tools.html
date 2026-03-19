@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tools & Technologies - Abiola Phoenix Educational Consult</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 2rem;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-decoration: none;
+            color: white;
+        }
+
+        .logo-with-text {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: white;
+        }
+
+        .logo-img {
+            font-size: 1.8rem;
+        }
+
+        .logo-text {
+            font-size: 1.2rem;
+            letter-spacing: 0.5px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+        }
+
+        nav li {
+            position: relative;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+        }
+
+        nav a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* Hamburger Menu */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.8rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .menu-toggle:hover {
+            transform: scale(1.1);
+        }
+
+        .menu-toggle.active span {
+            background-color: white;
+        }
+
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            width: 250px;
+            flex-direction: column;
+            list-style: none;
+            padding: 1rem 0;
+            margin-top: 0.5rem;
+            border-radius: 8px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            z-index: 999;
+        }
+
+        .dropdown-menu.active {
+            display: flex;
+        }
+
+        .dropdown-menu li {
+            margin: 0;
+        }
+
+        .dropdown-menu a {
+            display: block;
+            padding: 1rem 1.5rem;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            border-left: 3px solid transparent;
+        }
+
+        .dropdown-menu a:hover {
+            background-color: rgba(255, 255, 255, 0.15);
+            border-left-color: white;
+            transform: translateX(5px);
+        }
+
+        .dropdown-menu a.active {
+            background-color: rgba(255, 255, 255, 0.25);
+            border-left-color: white;
+        }
+
+        .logo-with-text {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: white;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        nav a:hover {
+            opacity: 0.8;
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 120px 2rem 60px;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section {
+            padding: 60px 0;
+        }
+
+        .tools-section {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            position: relative;
+            overflow: hidden;
+            padding: 80px 0;
+        }
+
+        .tools-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 20% 50%, rgba(102, 126, 234, 0.08) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(118, 75, 162, 0.08) 0%, transparent 50%);
+            animation: moveGradient 15s ease infinite;
+            z-index: 0;
+        }
+
+        @keyframes moveGradient {
+            0%, 100% {
+                transform: translate(0, 0);
+            }
+            50% {
+                transform: translate(30px, -30px);
+            }
+        }
+
+        .tools-container {
+            position: relative;
+            z-index: 1;
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .tool-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            backdrop-filter: blur(10px);
+        }
+
+        .tool-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.2);
+            border-color: #667eea;
+            background: linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(248,249,250,0.95) 100%);
+        }
+
+        .tool-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .tool-card h3 {
+            color: #667eea;
+            font-size: 1.2rem;
+            margin-bottom: 0.8rem;
+            font-weight: 600;
+        }
+
+        .tool-card p {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .tool-features {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            color: #999;
+        }
+
+        .tool-features p {
+            margin: 0.3rem 0;
+        }
+
+        .section-title {
+            position: relative;
+            display: inline-block;
+            margin: 0 auto;
+            font-size: 2.5rem;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 2px;
+        }
+
+        .intro-text {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+            color: #555;
+            line-height: 1.8;
+        }
+
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .category-section {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+
+        .category-section h3 {
+            color: #667eea;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .category-section p {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        footer {
+            background: #1a1a1a;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+
+        footer p {
+            color: #999;
+        }
+
+        @media (max-width: 1024px) {
+            nav ul {
+                gap: 1rem;
+            }
+
+            nav a {
+                padding: 0.4rem 0.8rem;
+                font-size: 0.9rem;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            nav ul {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 0.8rem 1rem;
+            }
+
+            nav {
+                gap: 0.5rem;
+            }
+
+            .logo-with-text {
+                min-width: 150px;
+            }
+
+            .logo-text {
+                font-size: 1rem;
+            }
+
+            .logo-img {
+                font-size: 1.4rem;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            nav ul {
+                display: none;
+            }
+
+            nav a {
+                padding: 0.4rem 0.6rem;
+                font-size: 0.85rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+
+            .page-header h1 {
+                font-size: 2rem;
+            }
+
+            .tools-grid {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+                gap: 1.5rem;
+            }
+
+            .tool-icon {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header {
+                padding: 0.8rem 0.5rem;
+            }
+
+            nav {
+                flex-direction: row;
+                gap: 0.5rem;
+            }
+
+            .logo-with-text {
+                min-width: 150px;
+            }
+
+            .logo-text {
+                font-size: 0.9rem;
+            }
+
+            .menu-toggle {
+                display: block;
+                font-size: 1.5rem;
+                padding: 0.4rem;
+            }
+
+            nav ul {
+                display: none;
+            }
+
+            .dropdown-menu {
+                width: calc(100vw - 1rem);
+                left: 0.5rem;
+            }
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: #667eea;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Navigation -->
+    <header>
+        <nav>
+            <button class="menu-toggle" id="menuToggle">☰</button>
+            <a href="index.html" class="logo-with-text" style="text-decoration: none; color: white;">
+                <div class="logo-img">📚</div>
+                <div style="font-size: 1.3rem; font-weight: bold;">Abiola Phoenix</div>
+            </a>
+            <ul class="dropdown-menu" id="dropdownMenu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="tools.html">Tools</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="form.html">Inquiry Form</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <h1>Tools & Technologies</h1>
+        <p>Professional Resources to Ensure Your Academic Success</p>
+    </div>
+
+    <!-- Tools Section -->
+    <section class="tools-section">
+        <div class="container tools-container">
+            <div style="text-align: center;">
+                <h2 class="section-title">Professional Tools</h2>
+                <p class="intro-text" style="margin-top: 3rem; margin-bottom: 2rem;">
+                    I leverage cutting-edge research and data analysis tools to ensure your work meets the highest academic standards. Each tool is selected for its reliability, accuracy, and industry recognition.
+                </p>
+            </div>
+            <div class="tools-grid">
+                <div class="tool-card">
+                    <span class="tool-icon">📊</span>
+                    <h3>SPSS</h3>
+                    <p>Statistical Package for Social Sciences</p>
+                    <div class="tool-features">
+                        <p>✓ Quantitative analysis</p>
+                        <p>✓ Statistical testing</p>
+                        <p>✓ Data management</p>
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <span class="tool-icon">📈</span>
+                    <h3>Power-BI</h3>
+                    <p>Advanced Data Visualization & Analytics</p>
+                    <div class="tool-features">
+                        <p>✓ Interactive dashboards</p>
+                        <p>✓ Data visualization</p>
+                        <p>✓ Report generation</p>
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <span class="tool-icon">🔍</span>
+                    <h3>NVivo</h3>
+                    <p>Qualitative Data Analysis Software</p>
+                    <div class="tool-features">
+                        <p>✓ Thematic coding</p>
+                        <p>✓ Text analysis</p>
+                        <p>✓ Mixed methods</p>
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <span class="tool-icon">📋</span>
+                    <h3>Stata</h3>
+                    <p>Statistical Analysis & Data Management</p>
+                    <div class="tool-features">
+                        <p>✓ Advanced statistics</p>
+                        <p>✓ Econometrics</p>
+                        <p>✓ Panel data</p>
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <span class="tool-icon">📝</span>
+                    <h3>Mendeley</h3>
+                    <p>Research Reference Management</p>
+                    <div class="tool-features">
+                        <p>✓ Citation organization</p>
+                        <p>✓ Bibliography generation</p>
+                        <p>✓ Collaboration tools</p>
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <span class="tool-icon">✍️</span>
+                    <h3>MS Word & Google Docs</h3>
+                    <p>Professional Document Preparation</p>
+                    <div class="tool-features">
+                        <p>✓ Formatting standards</p>
+                        <p>✓ Collaboration editing</p>
+                        <p>✓ Template management</p>
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <span class="tool-icon">🎯</span>
+                    <h3>Turnitin</h3>
+                    <p>Plagiarism Detection & Verification</p>
+                    <div class="tool-features">
+                        <p>✓ Originality checking</p>
+                        <p>✓ Citation analysis</p>
+                        <p>✓ Quality assurance</p>
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <span class="tool-icon">🧮</span>
+                    <h3>Excel & Google Sheets</h3>
+                    <p>Data Organization & Basic Analysis</p>
+                    <div class="tool-features">
+                        <p>✓ Data entry</p>
+                        <p>✓ Calculations</p>
+                        <p>✓ Chart creation</p>
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <span class="tool-icon">📐</span>
+                    <h3>R & Python</h3>
+                    <p>Advanced Statistical Programming</p>
+                    <div class="tool-features">
+                        <p>✓ Complex analysis</p>
+                        <p>✓ Machine learning</p>
+                        <p>✓ Custom modeling</p>
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <span class="tool-icon">🗂️</span>
+                    <h3>Zotero</h3>
+                    <p>Research Organization & Citation</p>
+                    <div class="tool-features">
+                        <p>✓ Bibliography management</p>
+                        <p>✓ PDF annotation</p>
+                        <p>✓ Note taking</p>
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <span class="tool-icon">📊</span>
+                    <h3>Atlas.ti</h3>
+                    <p>Qualitative Data Analysis Platform</p>
+                    <div class="tool-features">
+                        <p>✓ Code-based analysis</p>
+                        <p>✓ Text visualization</p>
+                        <p>✓ Interpretation tools</p>
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <span class="tool-icon">🔗</span>
+                    <h3>Grammarly & Hemingway</h3>
+                    <p>Writing Enhancement Tools</p>
+                    <div class="tool-features">
+                        <p>✓ Grammar checking</p>
+                        <p>✓ Style improvement</p>
+                        <p>✓ Clarity optimization</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tool Categories Section -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title" style="display: block; text-align: center; margin-bottom: 3rem;">Tool Categories</h2>
+            <div class="categories">
+                <div class="category-section">
+                    <h3>📊 Statistical & Quantitative Analysis</h3>
+                    <p>Tools for analyzing numerical data, running statistical tests, and validating hypotheses through quantitative research methods. Includes SPSS, Stata, R, and Python for comprehensive data analysis.</p>
+                </div>
+                <div class="category-section">
+                    <h3>🔍 Qualitative Analysis</h3>
+                    <p>Specialized software for thematic analysis, coding, and interpretation of qualitative data. Features NVivo, Atlas.ti, and Zotero for organizing and analyzing non-numerical research findings.</p>
+                </div>
+                <div class="category-section">
+                    <h3>📈 Data Visualization & Reporting</h3>
+                    <p>Create compelling visualizations and professional reports. Power-BI, Excel, and Google Sheets help transform raw data into insightful graphics and dashboards.</p>
+                </div>
+                <div class="category-section">
+                    <h3>📚 Reference & Literature Management</h3>
+                    <p>Organize your research materials and manage citations effortlessly. Mendeley, Zotero, and built-in citation tools ensure proper attribution and professional bibliographies.</p>
+                </div>
+                <div class="category-section">
+                    <h3>✍️ Document & Writing Tools</h3>
+                    <p>Prepare your final documents with professional formatting. MS Word, Google Docs, Grammarly, and Hemingway ensure clarity, correctness, and academic excellence.</p>
+                </div>
+                <div class="category-section">
+                    <h3>🎯 Quality Assurance</h3>
+                    <p>Ensure originality and academic integrity. Turnitin checks for plagiarism and validates the uniqueness of your work before submission.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="section" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+        <div class="container" style="text-align: center;">
+            <h2 style="color: white; margin-bottom: 2rem;">Ready to Leverage These Tools?</h2>
+            <p style="font-size: 1.1rem; margin-bottom: 2rem; max-width: 600px; margin-left: auto; margin-right: auto;">
+                Let me help you utilize the right tools for your specific research and academic needs. Fill out our inquiry form to get started.
+            </p>
+            <a href="form.html" class="cta-button">Submit Inquiry Form</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Abiola Phoenix Educational Consult. Built with passion for student success.</p>
+            <p style="margin-top: 1rem; font-size: 0.9rem;">Empowering research with professional tools and expertise. 🚀</p>
+        </div>
+    </footer>
+
+    <script>
+        // Menu Toggle Functionality
+        const menuToggle = document.getElementById('menuToggle');
+        const dropdownMenu = document.getElementById('dropdownMenu');
+
+        if (menuToggle) {
+            menuToggle.addEventListener('click', function(e) {
+                e.stopPropagation();
+                dropdownMenu.classList.toggle('active');
+                menuToggle.classList.toggle('active');
+            });
+
+            // Close menu when a link is clicked
+            const menuLinks = dropdownMenu.querySelectorAll('a');
+            menuLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    dropdownMenu.classList.remove('active');
+                    menuToggle.classList.remove('active');
+                });
+            });
+
+            // Close menu when clicking outside
+            document.addEventListener('click', function(e) {
+                if (!e.target.closest('nav')) {
+                    dropdownMenu.classList.remove('active');
+                    menuToggle.classList.remove('active');
+                }
+            });
+        }
+
+        // Set active link based on current page
+        const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+        const menuItems = document.querySelectorAll('.dropdown-menu a');
+        menuItems.forEach(item => {
+            if (item.getAttribute('href') === currentPage || 
+                (currentPage === '' && item.getAttribute('href') === 'index.html')) {
+                item.classList.add('active');
+            }
+        });
+    </script>
+</body>
+</html>

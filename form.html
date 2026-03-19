@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inquiry Form - Abiola Phoenix Educational Consult</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f8f9fa;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 2rem;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-decoration: none;
+            color: white;
+        }
+
+        .logo-with-text {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: white;
+        }
+
+        .logo-img {
+            font-size: 1.8rem;
+        }
+
+        .logo-text {
+            font-size: 1.2rem;
+            letter-spacing: 0.5px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+        }
+
+        nav li {
+            position: relative;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+        }
+
+        nav a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* Hamburger Menu */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.8rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .menu-toggle:hover {
+            transform: scale(1.1);
+        }
+
+        .menu-toggle.active span {
+            background-color: white;
+        }
+
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            width: 250px;
+            flex-direction: column;
+            list-style: none;
+            padding: 1rem 0;
+            margin-top: 0.5rem;
+            border-radius: 8px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            z-index: 999;
+        }
+
+        .dropdown-menu.active {
+            display: flex;
+        }
+
+        .dropdown-menu li {
+            margin: 0;
+        }
+
+        .dropdown-menu a {
+            display: block;
+            padding: 1rem 1.5rem;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            border-left: 3px solid transparent;
+        }
+
+        .dropdown-menu a:hover {
+            background-color: rgba(255, 255, 255, 0.15);
+            border-left-color: white;
+            transform: translateX(5px);
+        }
+
+        .dropdown-menu a.active {
+            background-color: rgba(255, 255, 255, 0.25);
+            border-left-color: white;
+        }
+
+        .logo-with-text {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: white;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+            font-size: 0.9rem;
+        }
+
+        nav a:hover {
+            opacity: 0.8;
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 120px 2rem 60px;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section {
+            padding: 60px 0;
+        }
+
+        .form-container {
+            background: white;
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            margin: 2rem 0;
+        }
+
+        .form-section {
+            margin-bottom: 2.5rem;
+        }
+
+        .form-section h3 {
+            color: #667eea;
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #e8e8e8;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #555;
+            font-weight: 600;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="date"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="tel"]:focus,
+        input[type="date"]:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .checkbox-group,
+        .radio-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .checkbox-item,
+        .radio-item {
+            display: flex;
+            align-items: center;
+        }
+
+        input[type="checkbox"],
+        input[type="radio"] {
+            width: 18px;
+            height: 18px;
+            margin-right: 0.8rem;
+            cursor: pointer;
+            accent-color: #667eea;
+        }
+
+        .checkbox-item label,
+        .radio-item label {
+            margin-bottom: 0;
+            font-weight: normal;
+            cursor: pointer;
+        }
+
+        .required {
+            color: #e74c3c;
+        }
+
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .submit-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.05rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            width: 100%;
+            max-width: 300px;
+            display: block;
+            margin: 2rem auto 0;
+        }
+
+        .submit-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .reset-button {
+            background: #e0e0e0;
+            color: #333;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin: 1rem;
+        }
+
+        .reset-button:hover {
+            background: #d0d0d0;
+        }
+
+        .button-group {
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .info-message {
+            background: #e8f0ff;
+            border-left: 4px solid #667eea;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            border-radius: 5px;
+        }
+
+        .info-message p {
+            color: #667eea;
+            margin: 0;
+        }
+
+        footer {
+            background: #1a1a1a;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+
+        footer p {
+            color: #999;
+        }
+
+        @media (max-width: 1024px) {
+            nav ul {
+                gap: 1rem;
+            }
+
+            nav a {
+                padding: 0.4rem 0.8rem;
+                font-size: 0.9rem;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            nav ul {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 0.8rem 1rem;
+            }
+
+            nav {
+                gap: 0.5rem;
+            }
+
+            .logo-with-text {
+                min-width: 150px;
+            }
+
+            .logo-text {
+                font-size: 1rem;
+            }
+
+            .logo-img {
+                font-size: 1.4rem;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            nav ul {
+                display: none;
+            }
+
+            nav a {
+                padding: 0.4rem 0.6rem;
+                font-size: 0.85rem;
+            }
+
+            nav ul {
+                gap: 0.8rem;
+            }
+
+            .page-header h1 {
+                font-size: 2rem;
+            }
+
+            .two-column {
+                grid-template-columns: 1fr;
+            }
+
+            .form-container {
+                padding: 1.5rem;
+            }
+
+            .checkbox-group,
+            .radio-group {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header {
+                padding: 0.8rem 0.5rem;
+            }
+
+            nav {
+                flex-direction: row;
+                gap: 0.5rem;
+            }
+
+            .logo-with-text {
+                min-width: 150px;
+            }
+
+            .logo-text {
+                font-size: 0.9rem;
+            }
+
+            .menu-toggle {
+                display: block;
+                font-size: 1.5rem;
+                padding: 0.4rem;
+            }
+
+            nav ul {
+                display: none;
+            }
+
+            .dropdown-menu {
+                width: calc(100vw - 1rem);
+                left: 0.5rem;
+            }
+        }
+
+        .success-message {
+            display: none;
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+            padding: 1.5rem;
+            border-radius: 5px;
+            margin-bottom: 1.5rem;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Navigation -->
+    <header>
+        <nav>
+            <button class="menu-toggle" id="menuToggle">☰</button>
+            <a href="index.html" class="logo-with-text" style="text-decoration: none; color: white;">
+                <div class="logo-img">📚</div>
+                <div style="font-size: 1.3rem; font-weight: bold;">Abiola Phoenix</div>
+            </a>
+            <ul class="dropdown-menu" id="dropdownMenu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="tools.html">Tools</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="form.html">Inquiry Form</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <h1>Inquiry Form</h1>
+        <p>Tell me about your academic needs and let's create a success plan together</p>
+    </div>
+
+    <!-- Form Section -->
+    <section class="section">
+        <div class="container">
+            <div class="form-container">
+                <div class="info-message">
+                    <p>✓ Fill out this form to help me understand your needs better. I'll review your information and contact you within 24 hours with personalized recommendations.</p>
+                </div>
+
+                <form id="inquiryForm">
+                    <!-- Personal Information Section -->
+                    <div class="form-section">
+                        <h3>📋 Personal Information</h3>
+                        
+                        <div class="form-group">
+                            <label for="fullName">Full Name <span class="required">*</span></label>
+                            <input type="text" id="fullName" name="fullName" required placeholder="Enter your full name">
+                        </div>
+
+                        <div class="two-column">
+                            <div class="form-group">
+                                <label for="email">Email Address <span class="required">*</span></label>
+                                <input type="email" id="email" name="email" required placeholder="your.email@example.com">
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Phone Number <span class="required">*</span></label>
+                                <input type="tel" id="phone" name="phone" required placeholder="+234 XXX XXXX XXX">
+                            </div>
+                        </div>
+
+                        <div class="two-column">
+                            <div class="form-group">
+                                <label for="institution">Institution/University</label>
+                                <input type="text" id="institution" name="institution" placeholder="e.g., University of Lagos">
+                            </div>
+                            <div class="form-group">
+                                <label for="program">Program/Field of Study <span class="required">*</span></label>
+                                <input type="text" id="program" name="program" required placeholder="e.g., Master's in Business Administration">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="academicLevel">Academic Level <span class="required">*</span></label>
+                            <select id="academicLevel" name="academicLevel" required>
+                                <option value="">Select your academic level</option>
+                                <option value="secondary">Secondary School</option>
+                                <option value="undergraduate">Undergraduate</option>
+                                <option value="masters">Master's Program</option>
+                                <option value="phd">PhD Program</option>
+                                <option value="postdoc">Post-Doctoral</option>
+                                <option value="professional">Professional Development</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Services Needed Section -->
+                    <div class="form-section">
+                        <h3>🎓 Services You're Interested In</h3>
+                        <p style="color: #999; margin-bottom: 1rem;">Select all services that apply to your needs <span class="required">*</span></p>
+                        
+                        <div class="checkbox-group">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="admission" name="services" value="admission">
+                                <label for="admission">School Admission Assistance</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="scholarship" name="services" value="scholarship">
+                                <label for="scholarship">Scholarship Support</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="thesis" name="services" value="thesis">
+                                <label for="thesis">Thesis Topic Development</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="research" name="services" value="research">
+                                <label for="research">Complete Research Support</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="data" name="services" value="data">
+                                <label for="data">Data Collection & Analysis</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="defense" name="services" value="defense">
+                                <label for="defense">Research Defence Preparation</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project Details Section -->
+                    <div class="form-section">
+                        <h3>📝 Project Details</h3>
+                        
+                        <div class="form-group">
+                            <label for="projectTitle">Project/Research Title</label>
+                            <input type="text" id="projectTitle" name="projectTitle" placeholder="What is your project about?">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="projectDescription">Project Description <span class="required">*</span></label>
+                            <textarea id="projectDescription" name="projectDescription" required placeholder="Describe your project, research question, objectives, or what you need help with..."></textarea>
+                        </div>
+
+                        <div class="two-column">
+                            <div class="form-group">
+                                <label for="startDate">Expected Start Date</label>
+                                <input type="date" id="startDate" name="startDate">
+                            </div>
+                            <div class="form-group">
+                                <label for="deadline">Deadline/Target Completion Date</label>
+                                <input type="date" id="deadline" name="deadline">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="researchType">Type of Research <span class="required">*</span></label>
+                            <select id="researchType" name="researchType" required>
+                                <option value="">Select research type</option>
+                                <option value="quantitative">Quantitative Research</option>
+                                <option value="qualitative">Qualitative Research</option>
+                                <option value="mixed">Mixed Methods</option>
+                                <option value="literature">Literature Review</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Tools & Resources Section -->
+                    <div class="form-section">
+                        <h3>🛠️ Tools & Resources</h3>
+                        <p style="color: #999; margin-bottom: 1rem;">Which tools/technologies are you planning to use or need help with?</p>
+                        
+                        <div class="checkbox-group">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="spss" name="tools" value="SPSS">
+                                <label for="spss">SPSS</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="powerbi" name="tools" value="Power-BI">
+                                <label for="powerbi">Power-BI</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="nvivo" name="tools" value="NVivo">
+                                <label for="nvivo">NVivo</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="stata" name="tools" value="Stata">
+                                <label for="stata">Stata</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="mendeley" name="tools" value="Mendeley">
+                                <label for="mendeley">Mendeley</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="turnitin" name="tools" value="Turnitin">
+                                <label for="turnitin">Turnitin</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="excel" name="tools" value="Excel/Sheets">
+                                <label for="excel">Excel/Sheets</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="other-tools" name="tools" value="Other">
+                                <label for="other-tools">Other Tools</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Support Preference Section -->
+                    <div class="form-section">
+                        <h3>💬 Communication Preferences</h3>
+                        
+                        <div class="form-group">
+                            <label>Preferred Contact Method <span class="required">*</span></label>
+                            <div class="radio-group">
+                                <div class="radio-item">
+                                    <input type="radio" id="email-pref" name="contactMethod" value="email" required>
+                                    <label for="email-pref">Email</label>
+                                </div>
+                                <div class="radio-item">
+                                    <input type="radio" id="whatsapp-pref" name="contactMethod" value="whatsapp">
+                                    <label for="whatsapp-pref">WhatsApp</label>
+                                </div>
+                                <div class="radio-item">
+                                    <input type="radio" id="phone-pref" name="contactMethod" value="phone">
+                                    <label for="phone-pref">Phone Call</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="callTime">Best Time to Contact You</label>
+                            <input type="text" id="callTime" name="callTime" placeholder="e.g., Weekdays 2-5 PM, Anytime on weekends">
+                        </div>
+                    </div>
+
+                    <!-- Budget & Timeline Section -->
+                    <div class="form-section">
+                        <h3>⏱️ Budget & Timeline</h3>
+                        
+                        <div class="form-group">
+                            <label for="urgency">How Urgent is Your Project? <span class="required">*</span></label>
+                            <select id="urgency" name="urgency" required>
+                                <option value="">Select timeline urgency</option>
+                                <option value="immediate">Immediate (within 1 week)</option>
+                                <option value="urgent">Urgent (1-2 weeks)</option>
+                                <option value="moderate">Moderate (2-4 weeks)</option>
+                                <option value="flexible">Flexible (1+ month)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="budget">Budget Range (Optional)</label>
+                            <select id="budget" name="budget">
+                                <option value="">Select budget range</option>
+                                <option value="flexible">Flexible/To Discuss</option>
+                                <option value="5k-10k">₦5,000 - ₦10,000</option>
+                                <option value="10k-25k">₦10,000 - ₦25,000</option>
+                                <option value="25k-50k">₦25,000 - ₦50,000</option>
+                                <option value="50k-100k">₦50,000 - ₦100,000</option>
+                                <option value="100k+">₦100,000+</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Additional Information Section -->
+                    <div class="form-section">
+                        <h3>📎 Additional Information</h3>
+                        
+                        <div class="form-group">
+                            <label for="additionalInfo">Any Additional Details or Questions?</label>
+                            <textarea id="additionalInfo" name="additionalInfo" placeholder="Share any other information that might be helpful..."></textarea>
+                        </div>
+
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="newsletter" name="newsletter" value="yes">
+                            <label for="newsletter">Yes, keep me updated about services and offers</label>
+                        </div>
+                    </div>
+
+                    <!-- Submission Section -->
+                    <div style="text-align: center; margin-top: 3rem;">
+                        <p style="color: #999; margin-bottom: 1.5rem;">
+                            <span class="required">*</span> Required fields
+                        </p>
+                        <div class="button-group">
+                            <button type="submit" class="submit-button">Submit Inquiry</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Abiola Phoenix Educational Consult. Built with passion for student success.</p>
+            <p style="margin-top: 1rem; font-size: 0.9rem;">I'll review your inquiry and respond within 24 hours. 🚀</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/index.min.js"></script>
+    <script>
+        // Initialize EmailJS
+        emailjs.init("email_GR1SEUzN6iUefvNSZupq20Bv");
+        
+        // Form submission handling
+        document.getElementById('inquiryForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Collect form data
+            const formData = new FormData(this);
+            const servicesArray = formData.getAll('services');
+            const toolsArray = formData.getAll('tools');
+            
+            const data = {
+                fullName: formData.get('fullName'),
+                email: formData.get('email'),
+                phone: formData.get('phone'),
+                institution: formData.get('institution'),
+                program: formData.get('program'),
+                academicLevel: formData.get('academicLevel'),
+                services: servicesArray.length > 0 ? servicesArray.join(', ') : 'Not specified',
+                projectTitle: formData.get('projectTitle') || 'Not provided',
+                projectDescription: formData.get('projectDescription'),
+                startDate: formData.get('startDate') || 'Not specified',
+                deadline: formData.get('deadline') || 'Not specified',
+                researchType: formData.get('researchType'),
+                tools: toolsArray.length > 0 ? toolsArray.join(', ') : 'Not specified',
+                contactMethod: formData.get('contactMethod'),
+                callTime: formData.get('callTime') || 'Not specified',
+                urgency: formData.get('urgency'),
+                budget: formData.get('budget'),
+                additionalInfo: formData.get('additionalInfo') || 'None',
+                newsletter: formData.get('newsletter') ? 'Yes' : 'No'
+            };
+            
+            // Send email via EmailJS
+            emailjs.send("service_whsg2wi", "template_5ufr7bf", {
+                to_email: "abiolaphoenixeduconsult@gmail.com",
+                from_name: data.fullName,
+                from_email: data.email,
+                phone: data.phone,
+                institution: data.institution,
+                program: data.program,
+                academicLevel: data.academicLevel,
+                services: data.services,
+                projectTitle: data.projectTitle,
+                projectDescription: data.projectDescription,
+                startDate: data.startDate,
+                deadline: data.deadline,
+                researchType: data.researchType,
+                tools: data.tools,
+                contactMethod: data.contactMethod,
+                callTime: data.callTime,
+                urgency: data.urgency,
+                budget: data.budget,
+                additionalInfo: data.additionalInfo,
+                newsletter: data.newsletter
+            }).then(function(response) {
+                console.log('Email sent successfully:', response);
+                alert('Thank you for your submission! I will review your inquiry and contact you within 24 hours.');
+                document.getElementById('inquiryForm').reset();
+            }).catch(function(error) {
+                console.error('Failed to send email:', error);
+                alert('There was an error submitting your form. Please try again or contact us directly.');
+            });
+        });
+
+        // Menu Toggle Functionality
+        const menuToggle = document.getElementById('menuToggle');
+        const dropdownMenu = document.getElementById('dropdownMenu');
+
+        if (menuToggle) {
+            menuToggle.addEventListener('click', function(e) {
+                e.stopPropagation();
+                dropdownMenu.classList.toggle('active');
+                menuToggle.classList.toggle('active');
+            });
+
+            // Close menu when a link is clicked
+            const menuLinks = dropdownMenu.querySelectorAll('a');
+            menuLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    dropdownMenu.classList.remove('active');
+                    menuToggle.classList.remove('active');
+                });
+            });
+
+            // Close menu when clicking outside
+            document.addEventListener('click', function(e) {
+                if (!e.target.closest('nav')) {
+                    dropdownMenu.classList.remove('active');
+                    menuToggle.classList.remove('active');
+                }
+            });
+        }
+
+        // Set active link based on current page
+        const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+        const menuItems = document.querySelectorAll('.dropdown-menu a');
+        menuItems.forEach(item => {
+            if (item.getAttribute('href') === currentPage || 
+                (currentPage === '' && item.getAttribute('href') === 'index.html')) {
+                item.classList.add('active');
+            }
+        });
+    </script>
+</body>
+</html>
